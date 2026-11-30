@@ -1,0 +1,13 @@
+{
+  "name": "dirghayuastro",
+  "private": true,
+  "description": "Dirghayu Astro website, admin dashboard and server functions",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev",
+    "dev:static": "py -m http.server 8080 --directory public"
+  },
+  "devDependencies": {
+    "wrangler": "4.45.0"
+  }
+}

@@ -1,0 +1,58 @@
+# Weekly ENCRYPTED backup of the whole database (content, reviews, enquiries).
+# The repository is public, so the backup is encrypted with your own passphrase
+# before it is stored. Without the passphrase the file is unreadable.
+#
+# Needs two repository secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_DB_URL     the "Session pooler" connection string from Supabase (contains the DB password)
+#   BACKUP_PASSPHRASE   a long passphrase you keep safe — needed to open a backup
+# Backups are kept for 90 days under Actions → Weekly backup → the run → Artifacts.
+name: Weekly backup
+
+on:
+  schedule:
+    - cron: "41 2 * * 0"   # Sundays 02:41 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check secrets are set
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          [ -n "$DB" ] || { echo "::error::Add the SUPABASE_DB_URL secret first"; exit 1; }
+          [ ${#PASS} -ge 16 ] || { echo "::error::Add a BACKUP_PASSPHRASE secret of at least 16 characters"; exit 1; }
+
+      - name: Install PostgreSQL 17 client
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSo /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-17
+
+      - name: Dump and encrypt
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          umask 077
+          stamp=$(date -u +%Y-%m-%d)
+          /usr/lib/postgresql/17/bin/pg_dump "$DB" --schema=public --no-owner --no-privileges --format=custom --file=db.dump
+          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 --symmetric --cipher-algo AES256 \
+              --output "dirghayu-backup-$stamp.dump.gpg" db.dump 3<<<"$PASS"
+          shred -u db.dump
+          ls -l dirghayu-backup-*.gpg
+
+      - name: Store encrypted backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-database-backup
+          path: dirghayu-backup-*.dump.gpg
+          retention-days: 90
+          if-no-files-found: error
