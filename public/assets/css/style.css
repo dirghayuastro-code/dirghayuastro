@@ -118,7 +118,7 @@ p { margin: 0 0 1em; }
 .nav-open .nav-toggle span::before { top: 0; transform: rotate(45deg); }
 .nav-open .nav-toggle span::after { top: 0; transform: rotate(-45deg); }
 
-@media (max-width: 980px) {
+@media (max-width: 1120px) {
   .nav-toggle { display: inline-flex; }
   .nav-menu {
     position: fixed; inset: 78px 0 auto 0; background: var(--ivory);
@@ -130,7 +130,7 @@ p { margin: 0 0 1em; }
   .nav-links a { padding: 14px 16px; font-size: 1.08rem; }
   .nav-cta { margin: 12px 0 0; width: 100%; }
 }
-@media (min-width: 981px) { .nav-menu { display: flex; align-items: center; } }
+@media (min-width: 1121px) { .nav-menu { display: flex; align-items: center; } }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; padding: clamp(40px, 6vw, 80px) 0 clamp(60px, 8vw, 100px); }
@@ -453,3 +453,18 @@ p { margin: 0 0 1em; }
 .captcha { margin-top: 18px; min-height: 65px; }
 .thanks { text-align: center; padding: 30px 10px; }
 .thanks .big { font-size: 2.4rem; color: var(--saffron); }
+
+/* ---------- reviews highlights ---------- */
+.hero-rating { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-top: 22px; padding: 10px 18px; border-radius: 999px;
+  background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow); text-decoration: none; color: var(--charcoal); font-size: .95rem; }
+.hero-rating .stars { color: var(--saffron); }
+.hero-rating strong { font-size: 1.05rem; }
+.hero-rating span:last-child { color: var(--muted); }
+.hero-rating:hover { border-color: var(--gold); }
+.card-rating { display: inline-flex; align-items: center; gap: 6px; margin: -4px 0 10px; text-decoration: none; color: var(--charcoal); font-size: .92rem; }
+.card-rating span:last-child { color: var(--muted); }
+.section--reviews { background: linear-gradient(180deg, #FBF3E6 0%, var(--ivory) 100%); border-top: 1px solid rgba(224,123,26,.18); border-bottom: 1px solid rgba(224,123,26,.18); }
+.review-invite { max-width: 640px; margin: 0 auto; text-align: center; padding: 10px 0; }
+.review-invite .stars { justify-content: center; font-size: 2rem; margin-bottom: 12px; }
+.review-invite h2 { margin: 6px 0 10px; }
+.review-invite p { color: var(--muted); margin: 0 0 22px; }

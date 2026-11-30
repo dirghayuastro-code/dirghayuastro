@@ -31,6 +31,7 @@
   const byOrder = (a, b) => (a.order ?? a.step) - (b.order ?? b.step);
   const fmtDate = (d) => { try { return new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); } catch { return d; } };
   let SITE = null;
+  let RATINGS = null;   // approved-review averages (overall, per course, per service)
   const wa = (text = "") => `https://wa.me/${(SITE?.contact?.whatsapp || "").replace(/\D/g, "")}${text ? "?text=" + encodeURIComponent(text) : ""}`;
 
   const ICON = {
@@ -59,6 +60,8 @@
     ["contact", "Contact", "contact.html"]
   ];
   const activeKey = { course: "courses", post: "blog" }[PAGE] || PAGE;
+  /** Menu items; "Reviews" appears when the review system is available. */
+  const navItems = () => CFG ? [...NAV.slice(0, -1), ["reviews", "Reviews", "reviews.html"], NAV[NAV.length - 1]] : NAV;
 
   /* ---------- header / footer ---------- */
   function header(site) {
@@ -72,7 +75,7 @@
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
         <nav class="nav-menu" aria-label="Main">
           <ul class="nav-links">
-            ${NAV.map(([k, l, h]) => `<li><a href="${h}" class="${k === activeKey ? "active" : ""}" ${k === activeKey ? 'aria-current="page"' : ""}>${l}</a></li>`).join("")}
+            ${navItems().map(([k, l, h]) => `<li><a href="${h}" class="${k === activeKey ? "active" : ""}" ${k === activeKey ? 'aria-current="page"' : ""}>${l}</a></li>`).join("")}
           </ul>
           <a class="btn btn--sm nav-cta" href="courses.html">Explore Courses</a>
         </nav>
@@ -104,7 +107,7 @@
             <p>${esc(site.description)}</p>
             <div class="socials">${socials(site)}</div>
           </div>
-          <div><h4>Explore</h4><ul>${NAV.map(([, l, h]) => `<li><a href="${h}">${l}</a></li>`).join("")}${CFG ? `<li><a href="reviews.html">Reviews</a></li>` : ""}</ul></div>
+          <div><h4>Explore</h4><ul>${navItems().map(([, l, h]) => `<li><a href="${h}">${l}</a></li>`).join("")}</ul></div>
           <div><h4>Courses</h4><ul>${courses.map(c => `<li><a href="course.html?id=${encodeURIComponent(c.id)}">${esc(c.title)}</a></li>`).join("")}</ul></div>
           <div><h4>Get in touch</h4><ul>
             <li><a href="${wa("Namaste! I have a question about Dirghayu Astro.")}" target="_blank" rel="noopener">WhatsApp: ${esc(site.contact.whatsappDisplay)}</a></li>
@@ -130,10 +133,14 @@
   const sectionHead = (eyebrow, title, text, center = false) =>
     `<div class="section-head ${center ? "center" : ""} reveal"><div class="eyebrow">${esc(eyebrow)}</div><h2>${title}</h2>${text ? `<p>${esc(text)}</p>` : ""}</div>`;
 
-  const courseCard = (c) => `
+  const courseRating = (c) => RATINGS?.find(s => s.subject_type === "course" && s.subject_id === c.dbId);
+  const courseCard = (c) => {
+    const r = courseRating(c);
+    return `
     <article class="card course-card reveal">
       <span class="tag">Level ${esc(c.step)} · ${esc(c.level)}</span>
       <h3>${esc(c.title)}</h3>
+      ${r ? `<a class="card-rating" href="course.html?id=${encodeURIComponent(c.id)}#reviews">${starRow(r.average_rating)} <strong>${Number(r.average_rating).toFixed(1)}</strong> <span>(${r.review_count} review${r.review_count == 1 ? "" : "s"})</span></a>` : ""}
       <p>${esc(c.summary)}</p>
       <p class="for"><strong>For:</strong> ${esc(c.forWho)}</p>
       <ul class="ticks">${(c.keyTopics || []).slice(0, 5).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
@@ -147,6 +154,7 @@
         <a class="btn btn--sm btn--ghost" href="${wa(`Namaste! I would like to enrol in the ${c.title} course.`)}" target="_blank" rel="noopener">Enrol Now</a>
       </div>
     </article>`;
+  };
 
   const pathBlock = (courses) => `
     <div class="path">${courses.map(c => `
@@ -437,7 +445,7 @@
             sections: Object.fromEntries(sections.map(x => [x.key, { eyebrow: x.eyebrow, title: x.title, text: x.subtitle, visible: x.is_visible, order: x.sort_order }])),
           },
           courses: courses.map(c => ({
-            id: c.slug, title: c.title, level: c.level, step: c.step, order: c.sort_order, featured: c.is_featured,
+            id: c.slug, dbId: c.id, title: c.title, level: c.level, step: c.step, order: c.sort_order, featured: c.is_featured,
             summary: c.summary, forWho: c.for_who, keyTopics: c.key_topics, overview: c.overview,
             modules: modules.filter(m => m.course_id === c.id).map(m => ({ title: m.title, topics: m.topics })),
             format: c.format, language: c.language, duration: c.duration, access: c.access_validity, support: c.support,
@@ -646,6 +654,8 @@
             <a class="btn btn--ghost" href="consultation.html">Book a Consultation</a>
           </div>
           <ul class="hero-list">${h.highlights.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+          ${overall?.review_count > 0 ? `<a class="hero-rating" href="reviews.html">${starRow(overall.average_rating)}<strong>${Number(overall.average_rating).toFixed(1)}</strong><span>from ${overall.review_count} student review${overall.review_count == 1 ? "" : "s"} →</span></a>`
+            : CFG ? `<a class="hero-rating" href="reviews.html#write"><span class="stars">★★★★★</span><span>Studied with us? Share your experience →</span></a>` : ""}
         </div>
         <div class="hero-figure reveal">
           <div class="hero-arch"><img src="${esc(h.image || t.photo)}" alt="${esc(t.name)}, teacher at ${esc(site.brand)}" width="760" height="864"></div>
@@ -703,7 +713,7 @@
       </div></section>` : "",
 
         reviews: liveReviews?.length ? `
-      <section class="section"><div class="wrap">
+      <section class="section section--reviews"><div class="wrap">
         ${head("reviews", "Student feedback", "In our students' words", "", true)}
         ${ratingSummary(overall)}
         <div class="grid grid-3">${liveReviews.map(reviewCard).join("")}</div>
@@ -715,6 +725,15 @@
       <section class="section"><div class="wrap">
         ${head("reviews", "Student feedback", "In our students' words", "", true)}
         ${testimonialBlock(testimonials)}
+      </div></section>` : CFG ? `
+      <section class="section section--reviews"><div class="wrap">
+        <div class="review-invite reveal">
+          <div class="stars lg" aria-hidden="true"><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span></div>
+          <div class="eyebrow">${esc(S.reviews?.eyebrow || "Student feedback")}</div>
+          <h2>Learned with us? We'd love to hear from you</h2>
+          <p>Your review helps future students choose the right course. It takes two minutes.</p>
+          <a class="btn" href="reviews.html#write">Write a Review</a>
+        </div>
       </div></section>` : "",
 
         faq: homeFaqs.length ? `
@@ -795,7 +814,7 @@
       if (dbCourse) {
         const [list, stats] = await Promise.all([getReviews(`&course_id=eq.${dbCourse.id}`, 6), getStats()]);
         const stat = stats?.find(s => s.subject_type === "course" && s.subject_id === dbCourse.id);
-        courseReviews = `<section class="section"><div class="wrap">
+        courseReviews = `<section class="section" id="reviews"><div class="wrap">
           ${sectionHead("Student reviews", `What students say about ${esc(c.title)}`, "", true)}
           ${list?.length ? `${ratingSummary(stat)}<div class="grid grid-3">${list.map(reviewCard).join("")}</div>`
             : `<div class="empty">No reviews for this course yet.</div>`}
@@ -1044,8 +1063,9 @@
     try {
       SITE = await load("data/site.json");
       const courses = (await load("data/courses.json")).sort(byOrder);
-      header(SITE);
       await loadConfig();
+      RATINGS = CFG ? await getStats() : null;
+      header(SITE);
       app.innerHTML = await (pages[PAGE] || pages.home)(SITE);
       footer(SITE, courses);
       reveal();
