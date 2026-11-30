@@ -1,0 +1,13 @@
+# secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+# tooling
+node_modules/
+.wrangler/
+.claude/
+supabase/.temp/
+# OS
+.DS_Store
+Thumbs.db

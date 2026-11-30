@@ -1,0 +1,26 @@
+[
+  {
+    "id": "twelve-houses",
+    "title": "The 12 Houses in Vedic Astrology: A Beginner's Map",
+    "date": "2026-11-28",
+    "category": "Basics",
+    "excerpt": "The houses (bhavas) tell you where in life a planet's energy plays out. Here is a simple map of all twelve.",
+    "file": "posts/twelve-houses.md"
+  },
+  {
+    "id": "navagraha",
+    "title": "Meet the Navagraha: The Nine Planets of Jyotish",
+    "date": "2026-11-21",
+    "category": "Basics",
+    "excerpt": "Sun to Ketu — a short introduction to the nine grahas and what each one signifies.",
+    "file": "posts/navagraha.md"
+  },
+  {
+    "id": "what-is-a-dasha",
+    "title": "What Is a Dasha? Timing in Vedic Astrology",
+    "date": "2026-11-14",
+    "category": "Predictive",
+    "excerpt": "Dashas are planetary periods that show when the promises of a chart are likely to unfold.",
+    "file": "posts/what-is-a-dasha.md"
+  }
+]

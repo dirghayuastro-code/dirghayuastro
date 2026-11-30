@@ -1,0 +1,79 @@
+[
+  {
+    "id": "basic-astrology",
+    "title": "Basic Astrology",
+    "level": "Beginner",
+    "step": 1,
+    "featured": true,
+    "summary": "Your foundation in Vedic astrology — signs, planets, houses and how to read a basic chart.",
+    "forWho": "Complete beginners with no prior knowledge of astrology.",
+    "keyTopics": ["Introduction to Vedic astrology", "12 zodiac signs", "9 planets (Navagraha)", "12 houses & their meanings", "Aspects (drishti)"],
+    "overview": "This course introduces the core language of Jyotish. By the end you will be able to cast and recognise the key parts of a birth chart and understand what each sign, planet and house represents.",
+    "modules": [
+      { "title": "Introduction to Vedic Astrology", "topics": ["What Jyotish is and how it differs from Western astrology", "The sidereal zodiac and ayanamsha", "Reading the North Indian chart format"] },
+      { "title": "The Zodiac Signs (Rashi)", "topics": ["Elements and modalities", "Sign lords", "Nature and qualities of each sign"] },
+      { "title": "The Planets (Graha)", "topics": ["Natural benefics and malefics", "Significations (karakatwa)", "Friendship and enmity between planets"] },
+      { "title": "The Houses (Bhava)", "topics": ["Meaning of each of the 12 houses", "Kendra, trikona, dusthana and upachaya houses", "Signs and house meanings together"] },
+      { "title": "Aspects & Basic Chart Reading", "topics": ["Planetary aspects (drishti)", "Step-by-step reading of a simple chart", "Practice charts"] }
+    ],
+    "format": "Live online classes (recordings provided)",
+    "language": "Nepali & English",
+    "duration": "6 weeks",
+    "access": "Recordings available for 6 months",
+    "support": "Doubt-clearing in every class and via WhatsApp group",
+    "fee": "Contact for current fee",
+    "payment": "Payment details are shared on enquiry. Bank transfer, eSewa and Khalti accepted."
+  },
+  {
+    "id": "predictive-astrology",
+    "title": "Predictive Astrology",
+    "level": "Intermediate",
+    "step": 2,
+    "featured": true,
+    "summary": "Move from description to prediction — house lords, yogas, planetary strength and an introduction to dashas.",
+    "forWho": "Students who have completed Basic Astrology or know the fundamentals.",
+    "keyTopics": ["House lords & placements", "Planets in houses", "Yogas", "Dignity, combustion & retrogression", "Introductory dasha interpretation"],
+    "overview": "This course teaches how chart factors combine to produce results. You will learn to judge house lords, recognise important yogas, assess planetary strength and begin timing results with the dasha system.",
+    "modules": [
+      { "title": "House Lords", "topics": ["Principles of lordship", "Functional benefics and malefics by ascendant"] },
+      { "title": "Planets in Houses", "topics": ["Results of each planet in each house", "Modifying factors"] },
+      { "title": "House Lord Placements", "topics": ["Lord of one house in another", "Exchanges (parivartana)"] },
+      { "title": "Yogas", "topics": ["Raja yogas", "Dhana yogas", "Pancha Mahapurusha yogas", "Common negative combinations"] },
+      { "title": "Planetary Strength", "topics": ["Exaltation, debilitation and own sign", "Combustion", "Retrogression"] },
+      { "title": "Introduction to Dashas", "topics": ["Vimshottari dasha structure", "Reading mahadasha and antardasha"] }
+    ],
+    "format": "Live online classes (recordings provided)",
+    "language": "Nepali & English",
+    "duration": "8 weeks",
+    "access": "Recordings available for 6 months",
+    "support": "Doubt-clearing in every class and via WhatsApp group",
+    "fee": "Contact for current fee",
+    "payment": "Payment details are shared on enquiry. Bank transfer, eSewa and Khalti accepted."
+  },
+  {
+    "id": "advanced-predictive-astrology",
+    "title": "Advanced Predictive Astrology",
+    "level": "Advanced",
+    "step": 3,
+    "featured": true,
+    "summary": "Deep chart analysis, dispositor principles, event timing with dashas and practical case studies.",
+    "forWho": "Students comfortable with house lords, yogas and basic dashas.",
+    "keyTopics": ["Deeper house analysis", "Dispositor principles", "Combinations & yogas", "Timing events", "Practical chart studies & remedies"],
+    "overview": "The advanced course focuses on synthesis and timing. Through detailed case studies you will learn to analyse a house from multiple angles, follow dispositor chains and time events with precision.",
+    "modules": [
+      { "title": "Deeper House Analysis", "topics": ["Judging a house from lagna, lord and karaka", "Bhavat bhavam"] },
+      { "title": "Dispositor Principles", "topics": ["Dispositor chains", "Final dispositor and its role"] },
+      { "title": "Combinations & Yogas", "topics": ["Advanced yogas", "Cancellation of yogas", "Weighing conflicting indications"] },
+      { "title": "Timing Events", "topics": ["Dasha application in depth", "Supporting timing with transits"] },
+      { "title": "Practical Chart Studies", "topics": ["Career, marriage, health and finance case studies", "Live chart reading practice"] },
+      { "title": "Remedies", "topics": ["Principles of remedial measures", "Responsible guidance"] }
+    ],
+    "format": "Live online classes (recordings provided)",
+    "language": "Nepali & English",
+    "duration": "10 weeks",
+    "access": "Recordings available for 12 months",
+    "support": "Doubt-clearing in every class and via WhatsApp group",
+    "fee": "Contact for current fee",
+    "payment": "Payment details are shared on enquiry. Bank transfer, eSewa and Khalti accepted."
+  }
+]

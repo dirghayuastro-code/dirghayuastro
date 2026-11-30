@@ -1,0 +1,33 @@
+[
+  {
+    "id": "personal-horoscope",
+    "title": "Personal Horoscope Reading",
+    "icon": "sun",
+    "summary": "A complete reading of your birth chart covering personality, strengths and key life areas.",
+    "covers": ["Personality and natural strengths", "Career and education", "Finance", "Relationships and family", "Health tendencies", "Current dasha period"],
+    "required": ["Full name", "Date of birth", "Exact time of birth", "Place of birth"],
+    "format": "Online video call or phone call (45–60 minutes)",
+    "fee": "Contact for current fee"
+  },
+  {
+    "id": "relationship-compatibility",
+    "title": "Relationship Compatibility",
+    "icon": "rings",
+    "summary": "Chart matching for two people to understand compatibility, harmony and areas needing care.",
+    "covers": ["Guna milan (Ashtakoota)", "Mangal dosha check", "Comparison of both charts", "Strengths and challenges of the match", "Timing considerations"],
+    "required": ["Birth details of both people (date, exact time, place)", "Names of both people"],
+    "format": "Online video call or phone call (45–60 minutes)",
+    "fee": "Contact for current fee",
+    "needsPartner": true
+  },
+  {
+    "id": "future-forecast",
+    "title": "Future Forecast",
+    "icon": "moon",
+    "summary": "A predictive look at the coming period using dashas and transits.",
+    "covers": ["Upcoming 12 months (or a chosen period)", "Career and finance outlook", "Relationships and family", "Favourable and challenging phases", "Practical guidance"],
+    "required": ["Date of birth", "Exact time of birth", "Place of birth", "Area of focus (optional)"],
+    "format": "Online video call or phone call (45–60 minutes)",
+    "fee": "Contact for current fee"
+  }
+]

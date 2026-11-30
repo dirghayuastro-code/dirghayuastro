@@ -1,0 +1,81 @@
+{
+  "brand": "Dirghayu Astro",
+  "tagline": "Vedic astrology courses and consultations",
+  "description": "Learn Vedic Astrology step by step — from the foundations of signs, planets and houses to predictive techniques, dashas and practical chart reading.",
+
+  "contact": {
+    "whatsapp": "9779800000000",
+    "whatsappDisplay": "+977 98XXXXXXXX",
+    "email": "hello@dirghayuastro.com",
+    "location": "Kathmandu, Nepal",
+    "hours": "Sunday – Friday, 10:00 AM – 6:00 PM (NPT)"
+  },
+
+  "social": [
+    { "name": "YouTube", "url": "https://www.youtube.com/" },
+    { "name": "Facebook", "url": "https://www.facebook.com/" },
+    { "name": "TikTok", "url": "https://www.tiktok.com/" },
+    { "name": "Instagram", "url": "https://www.instagram.com/" }
+  ],
+
+  "formEndpoint": "",
+
+  "hero": {
+    "eyebrow": "Vedic Astrology · Jyotish",
+    "title": "Learn Vedic Astrology from Basic to Advanced",
+    "text": "A structured, practical path into Jyotish. Understand the language of signs, planets and houses, then learn to read and time a chart with confidence — taught in clear, simple steps.",
+    "highlights": ["Step-by-step syllabus", "Practical chart reading", "Doubt-clearing support"]
+  },
+
+  "teacher": {
+    "name": "Suraj",
+    "role": "Founder & Teacher, Dirghayu Astro",
+    "photo": "assets/img/teacher.jpg",
+    "short": "I teach Vedic astrology the way I wish I had learned it — one concept at a time, always tied back to real charts. My aim is for every student to understand why a principle works, not just memorise it.",
+    "approach": [
+      "Concepts first, then practice on real charts",
+      "Simple language in Nepali and English",
+      "Regular revision and doubt-clearing",
+      "Ethical, responsible use of astrology"
+    ],
+    "about": [
+      "Dirghayu Astro was started with a simple purpose: to make authentic Vedic astrology easy to learn for anyone who is genuinely curious about it.",
+      "Classes follow a clear sequence. We begin with the building blocks — the twelve signs, the nine planets and the twelve houses — and then move to how these combine through house lords, yogas and dashas. Every topic is practised on example charts so that theory turns into real understanding.",
+      "Alongside teaching, I offer personal consultations for people who would like guidance on their own birth chart."
+    ],
+    "philosophy": [
+      { "title": "Clarity over complexity", "text": "Each lesson builds on the previous one. Nothing is skipped, and nothing is left unexplained." },
+      { "title": "Practice-led learning", "text": "Every principle is applied to example charts so you learn to interpret, not just recite." },
+      { "title": "Responsible astrology", "text": "Astrology is taught as a tool for understanding and guidance — never for fear or false promises." }
+    ],
+    "expect": [
+      "A clear syllabus with defined modules",
+      "Class notes and chart examples",
+      "Time for questions in every class",
+      "Support between classes for doubts"
+    ]
+  },
+
+  "outcomes": [
+    { "title": "The 12 Houses", "text": "What each bhava signifies and how to read it in a chart." },
+    { "title": "The 9 Planets", "text": "Nature, significations, dignity and strength of each graha." },
+    { "title": "House Lords", "text": "How lords placed in other houses connect life areas." },
+    { "title": "Yogas", "text": "Recognise key planetary combinations and their results." },
+    { "title": "Dashas", "text": "Use the Vimshottari dasha system to time events." },
+    { "title": "Chart Interpretation", "text": "Bring it all together to read a chart step by step." }
+  ],
+
+  "bookingSteps": [
+    { "title": "Choose a service", "text": "Select the consultation that fits your question." },
+    { "title": "Share your details", "text": "Send your birth date, exact time and place of birth." },
+    { "title": "Confirm & pay", "text": "We confirm your appointment and share payment details." },
+    { "title": "Receive your consultation", "text": "Meet online or by call at the scheduled time." }
+  ],
+
+  "cta": {
+    "title": "Ready to begin your journey into Jyotish?",
+    "text": "Join a course or ask any question on WhatsApp — we usually reply within a day."
+  },
+
+  "copyrightYearFrom": 2026
+}
