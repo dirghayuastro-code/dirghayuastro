@@ -205,6 +205,20 @@
       ${withBook ? `<div class="btn-row"><a class="btn btn--sm" href="consultation.html?service=${encodeURIComponent(s.id)}#book">Book a Consultation</a></div>` : ""}
     </article>`;
 
+  /* ---------- payment QR (shown on every course page and the consultation page) ---------- */
+  const PAY_QR = "assets/js/payment-qr.png";
+  const payBlock = (subject) => `
+    <div class="reveal" style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:24px;max-width:420px;margin:18px auto 0;text-align:center">
+      <h3>Pay by QR</h3>
+      <p>Please confirm your ${subject ? "seat" : "appointment"} and the fee with us first.</p>
+      <img src="${PAY_QR}" alt="Nabil Bank payment QR code for Suraj Jaisi Khanal" width="900" height="885" loading="lazy" style="display:block;width:100%;height:auto">
+      <p>Check the name before paying:<br><strong>SURAJ JAISI KHANAL</strong> (Nabil Bank)</p>
+      <div class="btn-row" style="flex-direction:column">
+        <a class="btn btn--ghost" href="${PAY_QR}" download="dirghayu-astro-qr.png">Save QR to your phone</a>
+        <a class="btn btn--wa" href="${wa(`Namaste! I have paid for ${subject || "a consultation"}. I am sending the screenshot.`)}" target="_blank" rel="noopener">${ICON.wa}Send payment screenshot</a>
+      </div>
+    </div>`;
+
   const faqBlock = (faqs) => `<div class="faq reveal">${faqs.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}</div>`;
 
   const testimonialBlock = (list) => `
@@ -839,6 +853,7 @@
           </div>
           <h2 class="mt-lg reveal">Fee & payment</h2>
           <p class="notice reveal">${esc(c.payment)}</p>
+          ${payBlock(`the ${c.title} course`)}
         </div>
         <aside class="form-card reveal">
           <div class="fee">${esc(c.fee)}</div>
@@ -922,6 +937,10 @@
           ${sendButtons()}
           <p class="form-note">Your details are used only to prepare your consultation and are never shared.</p>
         </form>
+      </div></section>
+      <section class="section section--beige" id="pay"><div class="wrap">
+        ${sectionHead("Payment", "Pay for your consultation", "", true)}
+        ${payBlock()}
       </div></section>`;
     },
 
