@@ -192,9 +192,31 @@
     </article>`;
   };
 
+  /* ---------- consultation symbols ----------
+     Chosen from the words in the title. Each row: words, tile colours, symbol colour, drawing.
+     An icon other than "sun" picked in the admin panel is used instead. */
+  const topicSvg = (d) => `<svg viewBox="0 0 24 24" style="width:36px;height:36px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const TOPICS = [
+    [/marri|relation|match|love|partner|vivah/i, "#FFE3E6, #F8B9C2", "#A81E3C", '<circle cx="8.6" cy="15" r="5.4" fill="currentColor" fill-opacity=".14"/><circle cx="15.4" cy="15" r="5.4" fill="currentColor" fill-opacity=".14"/><path d="M12 7.6C10.4 6.4 9.1 5.3 9.1 3.9c0-1.7 2.1-2.2 2.9-.6.8-1.6 2.9-1.1 2.9.6 0 1.4-1.3 2.5-2.9 3.7z" fill="currentColor"/>'],
+    [/abroad|foreign|visa|travel|overseas/i, "#DDF0FB, #A9D6F0", "#14598A", '<path d="M20.8 3.2c-1-1-2.6-.7-3.6.3L13.6 7 5.2 4.8 3.6 6.4l6.8 3.8-3.5 3.5-2.6-.4L3 14.6l3.7 2.7L9.4 21l1.3-1.3-.4-2.6 3.5-3.5 3.8 6.8 1.6-1.6L17 10.4l3.5-3.6c1-1 1.3-2.6.3-3.6z" fill="currentColor" fill-opacity=".2"/>'],
+    [/career|job|profession|business|work/i, "#E3EEDD, #BBD6AC", "#2F6327", '<rect x="3" y="8" width="18" height="12" rx="2" fill="currentColor" fill-opacity=".14"/><path d="M8.5 8V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M7 16.8l3.2-3 2.4 2 4.2-4.3M14 11.5h2.8v2.8"/>'],
+    [/year|annual|varsh/i, "#FFEBC2, #F7CD7C", "#94560A", '<rect x="3.5" y="5" width="17" height="15.5" rx="2.2" fill="currentColor" fill-opacity=".14"/><path d="M3.5 9.4h17M8 3v3.6M16 3v3.6"/><path d="m12 11.2 1.1 2.3 2.5.3-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.3z" fill="currentColor"/>'],
+    [/health|disease|illness/i, "#FFE4DA, #F7BFA8", "#A83A17", '<path d="M12 20.5C6.4 16.6 3 13.4 3 9.3 3 4.6 9 3.200 12 7.400 15 3.200 21 4.600 21 9.300c0 4.100-3.400 7.300-9 11.200z" fill="currentColor" fill-opacity=".16"/><path d="M5.800 12h3l1.500-3 2.600 5.600L14.600 12h3.600"/>'],
+    [/financ|money|wealth|loan/i, "#FFF0BF, #EFCF6A", "#80600A", '<ellipse cx="12" cy="6.500" rx="7" ry="3" fill="currentColor" fill-opacity=".2"/><path d="M5 6.500v5.500c0 1.700 3.100 3 7 3s7-1.300 7-3V6.500M5 12v5.500c0 1.700 3.100 3 7 3s7-1.300 7-3V12"/>'],
+    [/stud|educat|exam/i, "#E4E6FB, #BFC4F0", "#3A3F94", '<path d="m12 4.500 10 4.700-10 4.700L2 9.200z" fill="currentColor" fill-opacity=".2"/><path d="M6.500 11.600v4.600c1.500 1.500 3.400 2.200 5.500 2.200s4-.7 5.500-2.200v-4.600M22 9.200v5.300"/>'],
+    [/child|baby|santan/i, "#FCE4F1, #F1B8D7", "#94286A", '<circle cx="12" cy="12" r="8.500" fill="currentColor" fill-opacity=".14"/><path d="M8.700 14.300c.8 1.300 2 2 3.300 2s2.500-.7 3.300-2M9 10.500h.01M15 10.500h.01M12 3.500c-1.500 1-1 2.800.6 2.800"/>'],
+    [/house|home|property|land|vastu/i, "#EFE6DA, #D9C1A2", "#6D493B", '<path d="M4 11.200 12 4l8 7.200V20H4z" fill="currentColor" fill-opacity=".14"/><path d="M2.500 12.500 12 4l9.500 8.500M9.800 20v-5.500h4.400V20"/>'],
+    [/horoscope|birth|kundali|kundli|chart|personal|full/i, "#FBE3C4, #F4C98F", "#A4540C", '<rect x="3" y="3" width="18" height="18" rx=".8" fill="currentColor" fill-opacity=".1"/><path d="m3 3 18 18M21 3 3 21M12 3l9 9-9 9-9-9z"/>']
+  ];
+  const topicIcon = (s) => {
+    const t = !s.icon || s.icon === "sun" ? TOPICS.find(x => x[0].test(s.title)) : null;
+    return t ? `<div class="icon" style="background:linear-gradient(135deg, ${t[1]});color:${t[2]}">${topicSvg(t[3])}</div>`
+      : `<div class="icon">${ICON[s.icon] || ICON.sun}</div>`;
+  };
+
   const serviceCard = (s, withBook = true) => `
     <article class="card service-card reveal" id="${esc(s.id)}">
-      <div class="icon">${ICON[s.icon] || ICON.sun}</div>
+      ${topicIcon(s)}
       <h3>${esc(s.title)}</h3>
       <p>${esc(s.summary)}</p>
       <div class="sub">What's covered</div>
