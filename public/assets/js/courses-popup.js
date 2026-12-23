@@ -1,6 +1,6 @@
 /* =============================================================
    Dirghayu Astro: "Upcoming Courses" popup on the home page.
-   Shows once each time a visitor opens the website.
+   Shows every time the home page is opened or refreshed.
    To change the text, edit COURSES below.
    To switch the popup off, change true to false on the next line.
    ============================================================= */
@@ -10,12 +10,10 @@
   const WHATSAPP = "9779763234995";
   const COURSES = [
     { tag: "New batch", title: "Foundation Course", text: "Signs, planets, houses and how to read a basic chart. For complete beginners.", info: "Live online · 7 weeks · Nepali & English", link: "course.html?id=basic-astrology" },
-    { tag: "Coming up", title: "Advanced Predictive Course", text: "Deep chart analysis, dispositors and timing events with dashas.", info: "Live online · 10 weeks · Nepali & English", link: "course.html?id=advanced-predictive-astrology" }
+    { tag: "Coming soon", title: "Advanced Predictive Astrology", text: "Deep chart analysis, dispositors and timing events with dashas.", info: "Live online · 10 weeks · Nepali & English", link: "course.html?id=advanced-predictive-astrology" }
   ];
 
-  const KEY = "da_courses_popup";
-  const seen = () => { try { return sessionStorage.getItem(KEY); } catch { return null; } };
-  if (!SHOW_POPUP || seen() || !window.HTMLDialogElement) return;
+  if (!SHOW_POPUP || !window.HTMLDialogElement) return;
 
   const css = `
   .cp{border:0;padding:0;width:min(760px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 28px);overflow:auto;border-radius:24px;background:var(--ivory,#F7F4ED);color:var(--charcoal,#25231F);box-shadow:0 30px 80px -20px rgba(40,25,10,.6)}
@@ -67,7 +65,6 @@
     d.addEventListener("click", e => { if (e.target === d || e.target.closest(".cp-x,.cp-close")) d.close(); });
     document.documentElement.style.overflow = "hidden";
     d.showModal();
-    try { sessionStorage.setItem(KEY, "1"); } catch { /* private window: it simply shows again */ }
   }
 
   /* wait until the page itself has loaded, so the popup never covers a blank screen */
