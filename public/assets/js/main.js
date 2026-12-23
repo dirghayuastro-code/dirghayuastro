@@ -229,14 +229,19 @@
 
   /* ---------- payment QR (shown on every course page and the consultation page) ---------- */
   const PAY_QR = "assets/js/payment-qr.png";
-  const payBlock = (subject) => `
-    <div class="reveal" style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:24px;max-width:420px;margin:18px auto 0;text-align:center">
-      <h3>Pay by QR</h3>
-      <p>Please confirm your ${subject ? "seat" : "appointment"} and the fee with us first.</p>
-      <img src="${PAY_QR}" alt="Nabil Bank payment QR code" width="900" height="885" loading="lazy" style="display:block;width:100%;height:auto">
-      <div class="btn-row" style="flex-direction:column">
-        <a class="btn btn--ghost" href="${PAY_QR}" download="dirghayu-astro-qr.png">Save QR to your phone</a>
-        <a class="btn btn--wa" href="${wa(`Namaste! I have paid for ${subject || "a consultation"}. I am sending the screenshot.`)}" target="_blank" rel="noopener">${ICON.wa}Send payment screenshot</a>
+  /* The blank border of the picture is hidden, so the code itself is large enough to scan.
+     "top" is the card beside the page title. */
+  const payBlock = (subject, top = false) => `
+    <div class="pay-card${top ? "" : " reveal"}" style="background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:20px 22px 22px;width:100%;max-width:${top ? 340 : 380}px;margin:${top ? "0" : "18px"} auto 0;text-align:center;flex:0 1 340px">
+      <h3 style="margin:0">Scan to pay</h3>
+      <p style="margin:0 0 8px;font-size:.95rem;line-height:1.4">Nabil Bank QR</p>
+      <div style="overflow:hidden;aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:#fff">
+        <img src="${PAY_QR}" alt="Nabil Bank payment QR code" width="900" height="885"${top ? "" : ' loading="lazy"'} style="display:block;width:140.6%;max-width:none;height:auto;margin:-5.5% 0 0 -20.3%">
+      </div>
+      <p style="margin:10px 0 12px;font-size:.95rem;line-height:1.4">Please confirm your ${subject ? "seat" : "appointment"} and the fee with us first.</p>
+      <div style="display:grid;gap:9px">
+        <a class="btn btn--wa btn--sm" href="${wa(`Namaste! I have paid for ${subject || "a consultation"}. I am sending the screenshot.`)}" target="_blank" rel="noopener">${ICON.wa}Send payment screenshot</a>
+        <a class="btn btn--ghost btn--sm" href="${PAY_QR}" download="dirghayu-astro-qr.png">Save QR to your phone</a>
       </div>
     </div>`;
 
@@ -261,12 +266,14 @@
       </div>
     </div></section>`;
 
-  const pageHero = (eyebrow, title, text, crumbs = "") => `
-    <section class="page-hero"><div class="wrap">
+  const pageHero = (eyebrow, title, text, crumbs = "", side = "") => `
+    <section class="page-hero"><div class="wrap"${side ? ' style="display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center"' : ""}>
+      ${side ? '<div style="flex:1 1 420px;min-width:0">' : ""}
       ${crumbs ? `<div class="crumbs">${crumbs}</div>` : ""}
       <div class="eyebrow">${esc(eyebrow)}</div>
       <h1>${title}</h1>
       ${text ? `<p>${esc(text)}</p>` : ""}
+      ${side ? `</div>${side}` : ""}
     </div></section>`;
 
   /* ---------- tiny markdown renderer ---------- */
@@ -824,7 +831,7 @@
       const [courses, faqs] = await Promise.all([load("data/courses.json"), load("data/faqs.json")]);
       const ordered = [...courses].sort(byOrder);
       return `
-      ${pageHero("Courses", "Vedic Astrology Courses", "A complete path from your first chart to confident prediction. Start at the level that fits you.")}
+      ${pageHero("Courses", "Vedic Astrology Courses", "A complete path from your first chart to confident prediction. Start at the level that fits you.", "", payBlock("a course", true))}
       <section class="section section--white" style="padding-top:60px"><div class="wrap">${pathBlock(ordered)}</div></section>
       <section class="section"><div class="wrap">
         <div class="grid grid-3">${ordered.map(courseCard).join("")}</div>
@@ -859,7 +866,7 @@
         </div></section>`;
       }
       return `
-      ${pageHero(`Level ${c.step} · ${c.level}`, esc(c.title), c.summary, `<a href="index.html">Home</a> / <a href="courses.html">Courses</a> / ${esc(c.title)}`)}
+      ${pageHero(`Level ${c.step} · ${c.level}`, esc(c.title), c.summary, `<a href="index.html">Home</a> / <a href="courses.html">Courses</a> / ${esc(c.title)}`, payBlock(`the ${c.title} course`, true))}
       <section class="section" style="padding-top:10px"><div class="wrap detail">
         <div>
           <div class="reveal">
@@ -926,7 +933,7 @@
         }));
       });
       return `
-      ${pageHero("Consultation", "Personal Astrology Consultations", "Clear, honest guidance based on your birth chart — delivered online by video or phone call.")}
+      ${pageHero("Consultation", "Personal Astrology Consultations", "Clear, honest guidance based on your birth chart — delivered online by video or phone call.", "", payBlock("", true))}
       <section class="section" style="padding-top:20px"><div class="wrap">
         <div class="grid grid-3">${services.map(s => serviceCard(s)).join("")}</div>
       </div></section>
