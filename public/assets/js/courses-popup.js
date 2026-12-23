@@ -10,7 +10,7 @@
   const WHATSAPP = "9779763234995";
   const COURSES = [
     { tag: "New batch", title: "Foundation Course", text: "Signs, planets, houses and how to read a basic chart. For complete beginners.", info: "Live online · 7 weeks · Nepali & English", link: "course.html?id=basic-astrology" },
-    { tag: "Coming soon", title: "Advanced Predictive Astrology", text: "Deep chart analysis, dispositors and timing events with dashas.", info: "Live online · 10 weeks · Nepali & English", link: "course.html?id=advanced-predictive-astrology" }
+    { tag: "Coming soon", title: "Predictive Astrology", text: "Intermediate, Part 2. Deeper meaning of every house, hidden yogas and retrograde planets. For students who know the basics.", info: "Live online · 7-8 weeks · Nepali & English", link: "course.html?id=predictive-astrology" }
   ];
 
   if (!SHOW_POPUP || !window.HTMLDialogElement) return;
